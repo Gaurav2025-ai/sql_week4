@@ -12,10 +12,30 @@
         }
 
         body {
-            font-family: 'Amazon Ember', Arial, sans-serif;
-            background: #0f1419;
-            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1419 100%);
+            color: #00d4ff;
             line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Cyber Snowfall */
+        .cyber-snow {
+            position: fixed;
+            top: -10px;
+            color: #00d4ff;
+            font-size: 1em;
+            animation: cyberSnowfall linear infinite;
+            pointer-events: none;
+            z-index: 1;
+            text-shadow: 0 0 10px #00d4ff;
+        }
+
+        @keyframes cyberSnowfall {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
         }
 
         .container {
@@ -25,6 +45,8 @@
             padding: 20px;
             display: flex;
             gap: 20px;
+            position: relative;
+            z-index: 2;
         }
 
         .sidebar {
@@ -40,128 +62,120 @@
 
         .header {
             text-align: center;
-            color: white;
+            color: #00d4ff;
             margin-bottom: 30px;
             padding: 40px 20px;
-            background: linear-gradient(135deg, #232f3e 0%, #131a22 100%);
-            border-radius: 8px;
-            border: 1px solid #3a4553;
+            background: rgba(10, 14, 39, 0.8);
+            border-radius: 15px;
+            border: 2px solid #00d4ff;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3), inset 0 0 30px rgba(0, 212, 255, 0.1);
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+            animation: cyberScan 4s infinite;
         }
 
         .org-title {
             font-size: 2.8em;
             font-weight: 700;
             margin-bottom: 15px;
-            color: #ff9900;
-            letter-spacing: 1px;
-            position: relative;
-            overflow: hidden;
-            animation: glow 3s ease-in-out infinite;
-        }
-
-        .org-title::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            animation: slideShine 4s infinite;
+            color: #00ffff;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
+            animation: cyberGlow 3s ease-in-out infinite;
         }
 
         .course-title {
             font-size: 1.8em;
             margin: 15px 0;
-            color: #ffffff;
-            font-weight: 400;
+            color: #00d4ff;
+            font-weight: 500;
+            text-shadow: 0 0 15px #00d4ff;
         }
 
         .tagline {
             font-size: 1.1em;
             margin-top: 15px;
-            color: #cccccc;
-            font-weight: 300;
+            color: #66e0ff;
+            font-weight: 400;
         }
 
         .creator-info {
-            background: #232f3e;
+            background: rgba(10, 14, 39, 0.8);
             padding: 20px;
-            border-radius: 8px;
-            border: 1px solid #3a4553;
+            border-radius: 15px;
+            border: 2px solid #00d4ff;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.2);
+            backdrop-filter: blur(15px);
         }
 
         .creator-item {
-            background: #131a22;
+            background: rgba(26, 31, 58, 0.6);
             padding: 15px;
-            border-radius: 4px;
-            border: 1px solid #3a4553;
+            border-radius: 10px;
+            border: 1px solid #00d4ff;
             text-align: center;
             margin-bottom: 15px;
-            position: relative;
-            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
         }
 
-        .creator-item::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 153, 0, 0.15), transparent);
-            animation: slideShine 7s infinite;
+        .creator-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+            border-color: #00ffff;
         }
 
         .creator-item strong {
-            color: #ff9900;
+            color: #00ffff;
             font-size: 0.9em;
             display: block;
             margin-bottom: 8px;
+            text-shadow: 0 0 10px #00ffff;
         }
 
         .creator-item .name {
-            color: #ffffff;
+            color: #00d4ff;
             font-size: 1em;
-            font-weight: 500;
+            font-weight: 600;
         }
 
         .creator-item .handle {
-            color: #888888;
+            color: #66e0ff;
             font-size: 0.8em;
             margin-top: 4px;
         }
 
         .learning-path {
-            background: #ff9900;
-            color: #131a22;
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #0a0e27;
             padding: 12px 15px;
-            border-radius: 4px;
-            font-weight: 600;
+            border-radius: 10px;
+            font-weight: 700;
             text-align: center;
             font-size: 0.9em;
-            position: relative;
-            overflow: hidden;
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        .learning-path::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-            animation: slideShine 3s infinite;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+            animation: cyberPulse 2s ease-in-out infinite;
         }
 
         .section {
-            background: #232f3e;
-            border: 1px solid #3a4553;
+            background: rgba(10, 14, 39, 0.8);
+            border: 2px solid #00d4ff;
             margin: 20px 0;
             padding: 30px;
-            border-radius: 8px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.2), inset 0 0 20px rgba(0, 212, 255, 0.05);
+            backdrop-filter: blur(15px);
             position: relative;
             overflow: hidden;
         }
@@ -173,32 +187,33 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 153, 0, 0.1), transparent);
-            animation: slideShine 8s infinite;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            animation: cyberScan 6s infinite;
         }
 
         .section h2 {
-            color: #ff9900;
+            color: #00ffff;
             font-size: 1.8em;
             margin-bottom: 20px;
-            border-bottom: 2px solid #ff9900;
+            border-bottom: 3px solid #00d4ff;
             padding-bottom: 10px;
             font-weight: 600;
+            text-shadow: 0 0 15px #00ffff;
         }
 
         .code-block {
-            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            background: rgba(15, 20, 25, 0.9);
             border: 2px solid #00d4ff;
-            color: #ffffff;
+            color: #00ffff;
             padding: 25px;
             border-radius: 12px;
             margin: 20px 0;
             font-family: 'Courier New', monospace;
             font-size: 16px;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.3), inset 0 0 15px rgba(0, 212, 255, 0.1);
             position: relative;
             overflow: hidden;
-            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.3);
-            animation: codeGlow 3s ease-in-out infinite;
+            backdrop-filter: blur(10px);
         }
 
         .code-block::before {
@@ -208,91 +223,59 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.4), transparent);
-            animation: slideShine 4s infinite;
-        }
-
-        .code-block::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #00d4ff, #00ff88, #00d4ff);
-            animation: topGlow 2s ease-in-out infinite;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+            animation: cyberScan 3s infinite;
         }
 
         .highlight {
-            background: linear-gradient(135deg, #00ff88, #00d4ff);
-            color: #1a1a2e;
+            background: linear-gradient(135deg, #ff0080, #cc0066);
+            color: #ffffff;
             padding: 4px 8px;
             border-radius: 6px;
             font-weight: bold;
-            text-shadow: none;
-            box-shadow: 0 2px 8px rgba(0, 255, 136, 0.4);
-            animation: highlightPulse 2s ease-in-out infinite;
+            box-shadow: 0 0 15px rgba(255, 0, 128, 0.6);
+            text-shadow: 0 0 5px #ffffff;
+            animation: highlightGlow 2s ease-in-out infinite;
         }
 
         .table {
             width: 100%;
             border-collapse: collapse;
             margin: 20px 0;
-            background: #131a22;
-            border-radius: 4px;
+            background: rgba(10, 14, 39, 0.8);
+            border-radius: 12px;
             overflow: hidden;
-            border: 1px solid #3a4553;
+            border: 2px solid #00d4ff;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.2);
+            backdrop-filter: blur(10px);
         }
 
         .table th, .table td {
-            border: 1px solid #3a4553;
+            border: 1px solid #00d4ff;
             padding: 12px;
             text-align: left;
-            color: #ffffff;
+            color: #00d4ff;
         }
 
         .table th {
-            background: #ff9900;
-            color: #131a22;
-            font-weight: 600;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .table th::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-            animation: slideShine 6s infinite;
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #0a0e27;
+            font-weight: 700;
+            text-shadow: none;
         }
 
         .table tr:nth-child(even) {
-            background: #232f3e;
+            background: rgba(26, 31, 58, 0.4);
         }
 
         .demo-container {
-            background: #131a22;
-            border: 1px solid #3a4553;
-            border-radius: 8px;
+            background: rgba(10, 14, 39, 0.8);
+            border: 2px solid #00d4ff;
+            border-radius: 15px;
             padding: 20px;
             margin: 20px 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .demo-container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 184, 148, 0.1), transparent);
-            animation: slideShine 10s infinite;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.2), inset 0 0 15px rgba(0, 212, 255, 0.05);
+            backdrop-filter: blur(15px);
         }
 
         .demo-buttons {
@@ -303,62 +286,48 @@
         }
 
         .demo-btn {
-            background: #ff9900;
-            color: #131a22;
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #0a0e27;
             padding: 10px 15px;
             border: none;
-            border-radius: 4px;
+            border-radius: 8px;
             cursor: pointer;
             font-size: 14px;
-            font-weight: 600;
-            transition: all 0.2s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .demo-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
-            transition: all 0.5s;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
         }
 
         .demo-btn:hover {
-            background: #ffad33;
+            background: linear-gradient(135deg, #00ffff, #00d4ff);
             transform: translateY(-2px);
-        }
-
-        .demo-btn:hover::before {
-            animation: slideShine 0.6s;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
         }
 
         .demo-btn.active {
-            background: #00b894;
-            color: white;
-            animation: glow 2s ease-in-out infinite;
+            background: linear-gradient(135deg, #ff0080, #cc0066);
+            color: #ffffff;
+            animation: cyberPulse 2s infinite;
+            box-shadow: 0 0 25px rgba(255, 0, 128, 0.6);
         }
 
         .query-display {
-            background: linear-gradient(135deg, #0f1419, #1a1a2e);
-            color: #00ff88;
+            background: rgba(15, 20, 25, 0.9);
+            color: #00ffff;
             padding: 20px;
-            border-radius: 10px;
+            border-radius: 12px;
             font-family: 'Courier New', monospace;
             font-size: 16px;
             margin: 15px 0;
             min-height: 60px;
             display: flex;
             align-items: center;
-            border: 2px solid #00ff88;
-            box-shadow: 0 8px 32px rgba(0, 255, 136, 0.3);
-            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
-            animation: queryGlow 4s ease-in-out infinite;
+            border: 2px solid #00d4ff;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.3), inset 0 0 15px rgba(0, 212, 255, 0.1);
+            text-shadow: 0 0 10px #00ffff;
             position: relative;
             overflow: hidden;
+            backdrop-filter: blur(10px);
         }
 
         .query-display::before {
@@ -368,8 +337,8 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 184, 148, 0.3), transparent);
-            animation: slideShine 5s infinite;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+            animation: cyberScan 4s infinite;
         }
 
         .result-table {
@@ -383,34 +352,40 @@
         }
 
         .highlight-row {
-            background: rgba(0, 184, 148, 0.2) !important;
-            border: 2px solid #00b894 !important;
-            animation: pulse 2s ease-in-out infinite;
+            background: rgba(255, 0, 128, 0.2) !important;
+            border: 2px solid #ff0080 !important;
+            animation: cyberPulse 2s infinite;
+            box-shadow: 0 0 15px rgba(255, 0, 128, 0.4);
         }
 
         .info-box {
-            background: #fff3cd;
-            border-left: 4px solid #ffc107;
+            background: rgba(26, 31, 58, 0.8);
+            border-left: 4px solid #00ffff;
             padding: 15px;
             margin: 15px 0;
-            border-radius: 4px;
-            color: #856404;
+            border-radius: 8px;
+            color: #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
         }
 
         .progress-bar {
             width: 100%;
             height: 20px;
-            background: #e9ecef;
+            background: rgba(26, 31, 58, 0.8);
             border-radius: 10px;
             overflow: hidden;
             margin: 20px 0;
+            border: 2px solid #00d4ff;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
         }
 
         .progress-fill {
             height: 100%;
-            background: #00b894;
+            background: linear-gradient(90deg, #00d4ff, #00ffff);
             width: 100%;
             animation: fillProgress 2s ease-out;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
         }
 
         .welcome-overlay {
@@ -419,7 +394,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, #232f3e 0%, #131a22 100%);
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
             z-index: 10000;
             display: flex;
             align-items: center;
@@ -428,13 +403,15 @@
         }
 
         .welcome-card {
-            background: linear-gradient(135deg, #ff9900, #ffad33);
-            color: #131a22;
+            background: rgba(10, 14, 39, 0.9);
+            color: #00d4ff;
             padding: 50px;
             border-radius: 20px;
             text-align: center;
             max-width: 600px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.4), inset 0 0 30px rgba(0, 212, 255, 0.1);
+            border: 2px solid #00d4ff;
+            backdrop-filter: blur(20px);
             animation: slideUp 1s ease-out;
         }
 
@@ -442,6 +419,9 @@
             font-size: 3em;
             font-weight: 700;
             margin-bottom: 20px;
+            color: #00ffff;
+            text-shadow: 0 0 25px #00ffff, 0 0 50px #00ffff;
+            animation: cyberGlow 3s infinite;
         }
 
         .welcome-quote {
@@ -449,54 +429,69 @@
             font-style: italic;
             margin: 30px 0;
             line-height: 1.6;
-            background: rgba(19, 26, 34, 0.1);
+            background: rgba(0, 212, 255, 0.1);
             padding: 20px;
             border-radius: 10px;
+            border: 1px solid #00d4ff;
+            backdrop-filter: blur(5px);
         }
 
         .name-input {
             width: 100%;
             padding: 15px;
             font-size: 1.2em;
-            border: none;
+            border: 2px solid #00d4ff;
             border-radius: 10px;
             margin: 20px 0;
             text-align: center;
-            background: rgba(255, 255, 255, 0.9);
-            color: #131a22;
+            background: rgba(15, 20, 25, 0.8);
+            color: #00ffff;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            text-shadow: 0 0 10px #00ffff;
         }
 
         .start-btn {
-            background: #131a22;
-            color: #ff9900;
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #0a0e27;
             padding: 15px 40px;
             border: none;
             border-radius: 25px;
             font-size: 1.2em;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
             margin-top: 20px;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.5);
         }
 
         .start-btn:hover {
-            background: #232f3e;
+            background: linear-gradient(135deg, #00ffff, #00d4ff);
             transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 0 35px rgba(0, 255, 255, 0.7);
         }
 
         .finish-section {
-            background: linear-gradient(135deg, #00b894, #00a085);
-            color: white;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 153, 204, 0.2));
+            color: #00ffff;
             text-align: center;
             padding: 40px;
-            border-radius: 15px;
+            border-radius: 20px;
             margin: 30px 0;
+            border: 2px solid #00d4ff;
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.3);
+            backdrop-filter: blur(15px);
         }
 
         .finish-btn {
-            background: #ff9900;
-            color: #131a22;
+            background: linear-gradient(135deg, #ff0080, #cc0066);
+            color: #ffffff;
             padding: 20px 50px;
             border: none;
             border-radius: 30px;
@@ -505,25 +500,15 @@
             cursor: pointer;
             transition: all 0.3s ease;
             margin-top: 20px;
-            position: relative;
-            overflow: hidden;
-            animation: pulse 3s ease-in-out infinite;
-        }
-
-        .finish-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
-            animation: slideShine 2s infinite;
+            box-shadow: 0 0 30px rgba(255, 0, 128, 0.5);
+            animation: cyberPulse 4s infinite;
+            text-shadow: 0 0 10px #ffffff;
         }
 
         .finish-btn:hover {
-            background: #ffad33;
+            background: linear-gradient(135deg, #ff3399, #ff0080);
             transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(255, 0, 128, 0.7);
         }
 
         /* Animations */
@@ -537,29 +522,29 @@
             to { transform: translateY(0); opacity: 1; }
         }
 
-        @keyframes codeGlow {
-            0%, 100% { 
-                box-shadow: 0 8px 32px rgba(0, 212, 255, 0.3);
-                border-color: #00d4ff;
-            }
-            50% { 
-                box-shadow: 0 12px 48px rgba(0, 212, 255, 0.6), 0 0 20px rgba(0, 255, 136, 0.4);
-                border-color: #00ff88;
-            }
+        @keyframes cyberScan {
+            0% { left: -100%; }
+            100% { left: 100%; }
         }
 
-        @keyframes topGlow {
-            0%, 100% { opacity: 0.6; }
-            50% { opacity: 1; }
-        }
-
-        @keyframes highlightPulse {
+        @keyframes cyberGlow {
             0%, 100% { 
-                box-shadow: 0 2px 8px rgba(0, 255, 136, 0.4);
+                text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
                 transform: scale(1);
             }
             50% { 
-                box-shadow: 0 4px 16px rgba(0, 255, 136, 0.8);
+                text-shadow: 0 0 30px #00ffff, 0 0 60px #00ffff, 0 0 80px #00ffff;
+                transform: scale(1.02);
+            }
+        }
+
+        @keyframes highlightGlow {
+            0%, 100% { 
+                box-shadow: 0 0 15px rgba(255, 0, 128, 0.6);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 25px rgba(255, 0, 128, 0.9);
                 transform: scale(1.02);
             }
         }
@@ -569,30 +554,9 @@
             to { width: 100%; }
         }
 
-        @keyframes glow {
-            0%, 100% { box-shadow: 0 0 5px rgba(255, 153, 0, 0.3); }
-            50% { box-shadow: 0 0 20px rgba(255, 153, 0, 0.6), 0 0 30px rgba(255, 153, 0, 0.4); }
-        }
-
-        @keyframes pulse {
+        @keyframes cyberPulse {
             0%, 100% { opacity: 1; }
-            50% { opacity: 0.8; }
-        }
-
-        @keyframes slideShine {
-            0% { left: -100%; }
-            100% { left: 100%; }
-        }
-
-        @keyframes queryGlow {
-            0%, 100% { 
-                box-shadow: 0 8px 32px rgba(0, 255, 136, 0.3);
-                border-color: #00ff88;
-            }
-            50% { 
-                box-shadow: 0 12px 48px rgba(0, 255, 136, 0.6), 0 0 20px rgba(0, 212, 255, 0.4);
-                border-color: #00d4ff;
-            }
+            50% { opacity: 0.7; }
         }
 
         @keyframes confettiFall {
@@ -618,25 +582,26 @@
     </style>
 </head>
 <body>
+<body>
     <!-- Welcome Screen -->
     <div class="welcome-overlay" id="welcomeScreen">
         <div class="welcome-card">
-            <div class="welcome-title">🎉 Welcome to SQL Week 4! 🎉</div>
+            <div class="welcome-title">❄️ SQL Week 4: Cyber Winter ❄️</div>
             
             <div class="welcome-quote">
-                "You've reached the power level! 🚀<br>
-                This week you'll learn to GROUP data and use AGGREGATE functions! 📊<br>
-                Transform raw data into meaningful business insights like a true data analyst! ✨"
+                "Enter the cyber-winter matrix of data aggregation! ❄️<br>
+                Master GROUP BY and aggregate functions in this neon-frosted realm! 💎<br>
+                Transform raw data into crystallized insights! ✨"
             </div>
             
             <div style="font-size: 1.1em; margin: 20px 0; font-weight: 600;">
-                Enter your name to begin your aggregation journey:
+                Enter your name to access the cyber realm:
             </div>
             
             <input type="text" class="name-input" id="userName" placeholder="Your Name" maxlength="20">
             
             <div>
-                <button class="start-btn" onclick="startLearning()">🚀 Start Grouping!</button>
+                <button class="start-btn" onclick="startLearning()">❄️ Enter Cyber Winter</button>
             </div>
         </div>
     </div>
@@ -645,36 +610,36 @@
         <div class="sidebar">
             <div class="creator-info">
                 <div class="creator-item">
-                    <strong>👨💻 Created by</strong>
+                    <strong>👨💻 Code Architect</strong>
                     <div class="name">Gaurav</div>
                     <div class="handle">(@Rathiga)</div>
                 </div>
                 <div class="creator-item">
-                    <strong>🎯 Pillar Head</strong>
+                    <strong>🎯 Data Commander</strong>
                     <div class="name">Ambika</div>
                     <div class="handle">(@ligerka)</div>
                 </div>
                 <div class="learning-path">
-                    🚀 SQL Fundamentals - Week 4
+                    ❄️ SQL Cyber Winter - Level 4
                 </div>
             </div>
         </div>
 
         <div class="main-content">
             <div class="header">
-                <div class="org-title">🏢 HYD SUPPORT OPS</div>
-                <div class="course-title">📊 SQL Week 4: Grouping & Aggregation</div>
-                <div class="tagline">Master GROUP BY, aggregate functions, and business analytics!</div>
+                <div class="org-title">🏢 HYD CYBER OPS</div>
+                <div class="course-title">❄️ SQL Week 4: Grouping & Aggregation</div>
+                <div class="tagline">Master GROUP BY, aggregate functions, and data crystallization!</div>
             </div>
 
             <!-- Recap Section -->
             <div class="section">
-                <h2>🔄 Quick Review: Week 3</h2>
+                <h2>🔄 Cyber Recap: Week 3</h2>
                 <div class="progress-bar">
                     <div class="progress-fill"></div>
                 </div>
                 
-                <p><strong>What we mastered:</strong></p>
+                <p><strong>Previous skills acquired:</strong></p>
                 
                 <div class="code-block">
 SELECT * FROM products WHERE price > 500 <span class="highlight">AND</span> rating >= 4.5;
@@ -687,7 +652,7 @@ SELECT * FROM products <span class="highlight">ORDER BY</span> price DESC <span 
                 </div>
                 
                 <div class="info-box">
-                    <strong>This week we'll learn:</strong> How to group data and calculate totals, averages, counts, and more!
+                    <strong>New cyber abilities:</strong> Group data manipulation and aggregate function mastery!
                 </div>
             </div>
 
@@ -817,7 +782,7 @@ FROM sales
                 </table>
 
                 <div class="demo-container">
-                    <h3>🎮 Interactive Demo: GROUP BY</h3>
+                    <h3>❄️ Interactive Demo: GROUP BY</h3>
                     <p>See how GROUP BY organizes our data:</p>
                     
                     <div class="demo-buttons">
@@ -902,6 +867,7 @@ FROM sales
                     </table>
                 </div>
             </div>
+
             <!-- Aggregate Functions Section -->
             <div class="section">
                 <h2>📈 Aggregate Functions - Calculating Insights</h2>
@@ -959,7 +925,7 @@ SELECT <span class="highlight">SUM(amount)</span> FROM sales;
                 </table>
 
                 <div class="demo-container">
-                    <h3>🎮 Interactive Demo: Aggregate Functions</h3>
+                    <h3>❄️ Interactive Demo: Aggregate Functions</h3>
                     <p>See what each function calculates:</p>
                     
                     <div class="demo-buttons">
@@ -1028,12 +994,12 @@ GROUP BY category
 
             <!-- Finish Section -->
             <div class="finish-section">
-                <h2 style="font-size: 2em; margin-bottom: 15px;">🎯 Ready to Complete?</h2>
+                <h2 style="font-size: 2em; margin-bottom: 15px;">❄️ Cyber Mission Complete ❄️</h2>
                 <p style="font-size: 1.1em; margin-bottom: 20px;">
-                    You've mastered GROUP BY, aggregate functions, and HAVING! 
+                    You've mastered GROUP BY, aggregate functions, and HAVING in the cyber realm! 
                 </p>
                 <button class="finish-btn" onclick="celebrateCompletion()">
-                    🎉 Complete Week 4 & Celebrate! 🎉
+                    ❄️ Complete Cyber Winter ❄️
                 </button>
             </div>
         </div>
@@ -1041,6 +1007,31 @@ GROUP BY category
 
     <script>
         let studentName = '';
+        
+        // Cyber Snowfall Effect
+        function createCyberSnow() {
+            const cyberFlakes = ['❄', '❅', '❆', '✦', '✧', '✩', '✪', '✫'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const flake = document.createElement('div');
+                    flake.className = 'cyber-snow';
+                    flake.textContent = cyberFlakes[Math.floor(Math.random() * cyberFlakes.length)];
+                    flake.style.left = Math.random() * 100 + '%';
+                    flake.style.animationDuration = (Math.random() * 4 + 3) + 's';
+                    flake.style.animationDelay = Math.random() * 2 + 's';
+                    flake.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                    
+                    document.body.appendChild(flake);
+                    
+                    setTimeout(() => {
+                        if (document.body.contains(flake)) {
+                            document.body.removeChild(flake);
+                        }
+                    }, 7000);
+                }, i * 150);
+            }
+        }
         
         // Sample data
         const salesData = [
@@ -1060,7 +1051,7 @@ GROUP BY category
             studentName = nameInput.value.trim();
             
             if (!studentName) {
-                alert('Please enter your name to continue! 😊');
+                alert('Enter your name to access the cyber realm! ❄️');
                 return;
             }
             
@@ -1069,6 +1060,8 @@ GROUP BY category
             
             setTimeout(() => {
                 welcomeScreen.style.display = 'none';
+                createCyberSnow();
+                setInterval(createCyberSnow, 6000); // Continue cyber snow
             }, 500);
         }
         
@@ -1085,7 +1078,7 @@ GROUP BY category
             switch(type) {
                 case 'category':
                     query.textContent = 'SELECT category, COUNT(*), SUM(amount) FROM sales GROUP BY category;';
-                    thead.innerHTML = '<tr><th>Category</th><th>Count</th><th>Total</th></tr>';
+                    thead.innerHTML = '<tr><th>Category</th><th>Count</th><th>Total Revenue</th></tr>';
                     tbody.innerHTML = `
                         <tr><td>Audio</td><td>2</td><td>478</td></tr>
                         <tr><td>Laptop</td><td>2</td><td>2898</td></tr>
@@ -1163,7 +1156,7 @@ GROUP BY category
                 left: 0;
                 width: 100%;
                 height: 100%;
-                background: linear-gradient(135deg, rgba(255, 153, 0, 0.9), rgba(0, 184, 148, 0.9));
+                background: linear-gradient(135deg, rgba(10, 14, 39, 0.95), rgba(26, 31, 58, 0.95));
                 z-index: 10001;
                 display: flex;
                 align-items: center;
@@ -1173,84 +1166,56 @@ GROUP BY category
             
             celebrationDiv.innerHTML = `
                 <div style="
-                    background: white;
-                    color: #131a22;
+                    background: rgba(10, 14, 39, 0.9);
+                    color: #00ffff;
                     padding: 60px;
                     border-radius: 25px;
                     text-align: center;
                     max-width: 700px;
-                    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+                    box-shadow: 0 0 80px rgba(0, 255, 255, 0.5), inset 0 0 30px rgba(0, 212, 255, 0.1);
+                    border: 2px solid #00d4ff;
+                    backdrop-filter: blur(20px);
                     animation: celebration 2s ease-in-out infinite;
                 ">
-                    <div style="font-size: 4em; margin-bottom: 20px;">🎊📊🎊</div>
-                    <h1 style="font-size: 2.5em; color: #ff9900; margin-bottom: 20px;">
-                        Outstanding Work, ${studentName}! 
+                    <div style="font-size: 4em; margin-bottom: 20px; text-shadow: 0 0 30px #00ffff;">❄️💎❄️</div>
+                    <h1 style="font-size: 2.5em; color: #00ffff; margin-bottom: 20px; text-shadow: 0 0 20px #00ffff;">
+                        Cyber Mission Complete, ${studentName}! 
                     </h1>
                     <div style="font-size: 1.4em; margin: 30px 0; line-height: 1.6;">
-                        🌟 You've mastered SQL Week 4! 🌟<br>
-                        <strong>You can now:</strong><br>
-                        ✅ Group data with GROUP BY<br>
-                        ✅ Calculate totals, averages, and counts<br>
-                        ✅ Filter groups with HAVING<br>
-                        ✅ Generate powerful business reports!
+                        ❄️ You've conquered the cyber-winter realm! ❄️<br>
+                        <strong>Skills crystallized:</strong><br>
+                        ✅ GROUP BY data crystallization<br>
+                        ✅ Aggregate function mastery<br>
+                        ✅ HAVING clause filtering<br>
+                        ✅ Advanced data analysis!
                     </div>
                     <div style="
-                        background: linear-gradient(135deg, #ff9900, #ffad33);
-                        color: white;
+                        background: linear-gradient(135deg, #00d4ff, #0099cc);
+                        color: #0a0e27;
                         padding: 20px;
                         border-radius: 15px;
                         margin: 30px 0;
                         font-size: 1.2em;
-                        font-weight: 600;
+                        font-weight: 700;
                     ">
-                        🚀 Ready for Week 5? JOINs and relationships await! 🚀
+                        ❄️ Ready for Level 5? JOIN operations await in the next realm! ❄️
                     </div>
                     <button onclick="this.parentElement.parentElement.remove()" style="
-                        background: #00b894;
-                        color: white;
+                        background: linear-gradient(135deg, #00d4ff, #0099cc);
+                        color: #0a0e27;
                         padding: 15px 40px;
                         border: none;
                         border-radius: 25px;
                         font-size: 1.2em;
-                        font-weight: 600;
+                        font-weight: 700;
                         cursor: pointer;
                         margin-top: 20px;
-                    ">Keep Learning! 📅</button>
+                        box-shadow: 0 0 25px rgba(0, 212, 255, 0.5);
+                    ">Continue Journey! ❄️</button>
                 </div>
             `;
             
             document.body.appendChild(celebrationDiv);
-            createMegaConfetti();
-        }
-        
-        function createMegaConfetti() {
-            const colors = ['#ff9900', '#00b894', '#ffffff', '#ffad33', '#00a085'];
-            const symbols = ['🎉', '🎊', '✨', '📊', '🌟', '⭐', '🎯', '🚀'];
-            
-            for (let i = 0; i < 100; i++) {
-                setTimeout(() => {
-                    const confetti = document.createElement('div');
-                    confetti.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-                    confetti.style.cssText = `
-                        position: fixed;
-                        top: -20px;
-                        left: ${Math.random() * 100}%;
-                        font-size: ${Math.random() * 30 + 20}px;
-                        color: ${colors[Math.floor(Math.random() * colors.length)]};
-                        pointer-events: none;
-                        z-index: 10002;
-                        animation: confettiFall ${Math.random() * 4 + 3}s linear forwards;
-                    `;
-                    
-                    document.body.appendChild(confetti);
-                    
-                    setTimeout(() => {
-                        if (document.body.contains(confetti)) {
-                            document.body.removeChild(confetti);
-                        }
-                    }, 7000);
-                }, i * 50);
-            }
         }
         
         // Add fadeOut animation
@@ -1262,6 +1227,11 @@ GROUP BY category
             }
         `;
         document.head.appendChild(style);
+        
+        // Initialize cyber snow on load
+        window.addEventListener('load', () => {
+            setTimeout(createCyberSnow, 1000);
+        });
     </script>
 </body>
 </html>
