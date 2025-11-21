@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Week 4: Grouping & Aggregation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Amazon Ember', Arial, sans-serif;
+            background: #0f1419;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: none;
+            width: 100%;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .sidebar {
+            width: 250px;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #232f3e 0%, #131a22 100%);
+            border-radius: 8px;
+            border: 1px solid #3a4553;
+        }
+
+        .org-title {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ff9900;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        .org-title::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: slideShine 4s infinite;
+        }
+
+        .course-title {
+            font-size: 1.8em;
+            margin: 15px 0;
+            color: #ffffff;
+            font-weight: 400;
+        }
+
+        .tagline {
+            font-size: 1.1em;
+            margin-top: 15px;
+            color: #cccccc;
+            font-weight: 300;
+        }
+
+        .creator-info {
+            background: #232f3e;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #3a4553;
+        }
+
+        .creator-item {
+            background: #131a22;
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #3a4553;
+            text-align: center;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .creator-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 153, 0, 0.15), transparent);
+            animation: slideShine 7s infinite;
+        }
+
+        .creator-item strong {
+            color: #ff9900;
+            font-size: 0.9em;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .creator-item .name {
+            color: #ffffff;
+            font-size: 1em;
+            font-weight: 500;
+        }
+
+        .creator-item .handle {
+            color: #888888;
+            font-size: 0.8em;
+            margin-top: 4px;
+        }
+
+        .learning-path {
+            background: #ff9900;
+            color: #131a22;
+            padding: 12px 15px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            font-size: 0.9em;
+            position: relative;
+            overflow: hidden;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .learning-path::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: slideShine 3s infinite;
+        }
+
+        .section {
+            background: #232f3e;
+            border: 1px solid #3a4553;
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 153, 0, 0.1), transparent);
+            animation: slideShine 8s infinite;
+        }
+
+        .section h2 {
+            color: #ff9900;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ff9900;
+            padding-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .code-block {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 2px solid #00d4ff;
+            color: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.3);
+            animation: codeGlow 3s ease-in-out infinite;
+        }
+
+        .code-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.4), transparent);
+            animation: slideShine 4s infinite;
+        }
+
+        .code-block::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #00ff88, #00d4ff);
+            animation: topGlow 2s ease-in-out infinite;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #00ff88, #00d4ff);
+            color: #1a1a2e;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-shadow: none;
+            box-shadow: 0 2px 8px rgba(0, 255, 136, 0.4);
+            animation: highlightPulse 2s ease-in-out infinite;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #131a22;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid #3a4553;
+        }
+
+        .table th, .table td {
+            border: 1px solid #3a4553;
+            padding: 12px;
+            text-align: left;
+            color: #ffffff;
+        }
+
+        .table th {
+            background: #ff9900;
+            color: #131a22;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .table th::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: slideShine 6s infinite;
+        }
+
+        .table tr:nth-child(even) {
+            background: #232f3e;
+        }
+
+        .demo-container {
+            background: #131a22;
+            border: 1px solid #3a4553;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 184, 148, 0.1), transparent);
+            animation: slideShine 10s infinite;
+        }
+
+        .demo-buttons {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .demo-btn {
+            background: #ff9900;
+            color: #131a22;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transition: all 0.5s;
+        }
+
+        .demo-btn:hover {
+            background: #ffad33;
+            transform: translateY(-2px);
+        }
+
+        .demo-btn:hover::before {
+            animation: slideShine 0.6s;
+        }
+
+        .demo-btn.active {
+            background: #00b894;
+            color: white;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .query-display {
+            background: linear-gradient(135deg, #0f1419, #1a1a2e);
+            color: #00ff88;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            margin: 15px 0;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            border: 2px solid #00ff88;
+            box-shadow: 0 8px 32px rgba(0, 255, 136, 0.3);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            animation: queryGlow 4s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .query-display::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 184, 148, 0.3), transparent);
+            animation: slideShine 5s infinite;
+        }
+
+        .result-table {
+            margin-top: 15px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .result-table.show {
+            opacity: 1;
+        }
+
+        .highlight-row {
+            background: rgba(0, 184, 148, 0.2) !important;
+            border: 2px solid #00b894 !important;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .info-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            color: #856404;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #00b894;
+            width: 100%;
+            animation: fillProgress 2s ease-out;
+        }
+
+        .welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #232f3e 0%, #131a22 100%);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, #ff9900, #ffad33);
+            color: #131a22;
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 1s ease-out;
+        }
+
+        .welcome-title {
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .welcome-quote {
+            font-size: 1.3em;
+            font-style: italic;
+            margin: 30px 0;
+            line-height: 1.6;
+            background: rgba(19, 26, 34, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            color: #131a22;
+        }
+
+        .start-btn {
+            background: #131a22;
+            color: #ff9900;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .start-btn:hover {
+            background: #232f3e;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .finish-section {
+            background: linear-gradient(135deg, #00b894, #00a085);
+            color: white;
+            text-align: center;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .finish-btn {
+            background: #ff9900;
+            color: #131a22;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.5em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .finish-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            animation: slideShine 2s infinite;
+        }
+
+        .finish-btn:hover {
+            background: #ffad33;
+            transform: scale(1.05);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes codeGlow {
+            0%, 100% { 
+                box-shadow: 0 8px 32px rgba(0, 212, 255, 0.3);
+                border-color: #00d4ff;
+            }
+            50% { 
+                box-shadow: 0 12px 48px rgba(0, 212, 255, 0.6), 0 0 20px rgba(0, 255, 136, 0.4);
+                border-color: #00ff88;
+            }
+        }
+
+        @keyframes topGlow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes highlightPulse {
+            0%, 100% { 
+                box-shadow: 0 2px 8px rgba(0, 255, 136, 0.4);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 4px 16px rgba(0, 255, 136, 0.8);
+                transform: scale(1.02);
+            }
+        }
+
+        @keyframes fillProgress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(255, 153, 0, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(255, 153, 0, 0.6), 0 0 30px rgba(255, 153, 0, 0.4); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes slideShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes queryGlow {
+            0%, 100% { 
+                box-shadow: 0 8px 32px rgba(0, 255, 136, 0.3);
+                border-color: #00ff88;
+            }
+            50% { 
+                box-shadow: 0 12px 48px rgba(0, 255, 136, 0.6), 0 0 20px rgba(0, 212, 255, 0.4);
+                border-color: #00d4ff;
+            }
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes celebration {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div class="welcome-overlay" id="welcomeScreen">
+        <div class="welcome-card">
+            <div class="welcome-title">🎉 Welcome to SQL Week 4! 🎉</div>
+            
+            <div class="welcome-quote">
+                "You've reached the power level! 🚀<br>
+                This week you'll learn to GROUP data and use AGGREGATE functions! 📊<br>
+                Transform raw data into meaningful business insights like a true data analyst! ✨"
+            </div>
+            
+            <div style="font-size: 1.1em; margin: 20px 0; font-weight: 600;">
+                Enter your name to begin your aggregation journey:
+            </div>
+            
+            <input type="text" class="name-input" id="userName" placeholder="Your Name" maxlength="20">
+            
+            <div>
+                <button class="start-btn" onclick="startLearning()">🚀 Start Grouping!</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <div class="creator-info">
+                <div class="creator-item">
+                    <strong>👨💻 Created by</strong>
+                    <div class="name">Gaurav</div>
+                    <div class="handle">(@Rathiga)</div>
+                </div>
+                <div class="creator-item">
+                    <strong>🎯 Pillar Head</strong>
+                    <div class="name">Ambika</div>
+                    <div class="handle">(@ligerka)</div>
+                </div>
+                <div class="learning-path">
+                    🚀 SQL Fundamentals - Week 4
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <div class="org-title">🏢 HYD SUPPORT OPS</div>
+                <div class="course-title">📊 SQL Week 4: Grouping & Aggregation</div>
+                <div class="tagline">Master GROUP BY, aggregate functions, and business analytics!</div>
+            </div>
+
+            <!-- Recap Section -->
+            <div class="section">
+                <h2>🔄 Quick Review: Week 3</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                
+                <p><strong>What we mastered:</strong></p>
+                
+                <div class="code-block">
+SELECT * FROM products WHERE price > 500 <span class="highlight">AND</span> rating >= 4.5;
+<span class="highlight">-- Multiple conditions with AND/OR</span>
+                </div>
+                
+                <div class="code-block">
+SELECT * FROM products <span class="highlight">ORDER BY</span> price DESC <span class="highlight">LIMIT</span> 5;
+<span class="highlight">-- Sorting and limiting results</span>
+                </div>
+                
+                <div class="info-box">
+                    <strong>This week we'll learn:</strong> How to group data and calculate totals, averages, counts, and more!
+                </div>
+            </div>
+
+            <!-- Sample Data -->
+            <div class="section">
+                <h2>📊 Our Sample Data: Sales Table</h2>
+                <p>We'll practice with this sales data to learn business analytics:</p>
+                
+                <table class="table" id="sampleData">
+                    <tr>
+                        <th>id</th>
+                        <th>product</th>
+                        <th>category</th>
+                        <th>amount</th>
+                        <th>salesperson</th>
+                        <th>region</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>iPhone 15</td>
+                        <td>Phone</td>
+                        <td>999</td>
+                        <td>John</td>
+                        <td>North</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>MacBook Pro</td>
+                        <td>Laptop</td>
+                        <td>1999</td>
+                        <td>Sarah</td>
+                        <td>South</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>AirPods</td>
+                        <td>Audio</td>
+                        <td>179</td>
+                        <td>John</td>
+                        <td>North</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>iPad</td>
+                        <td>Tablet</td>
+                        <td>599</td>
+                        <td>Mike</td>
+                        <td>East</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Samsung Phone</td>
+                        <td>Phone</td>
+                        <td>799</td>
+                        <td>Sarah</td>
+                        <td>South</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Dell Laptop</td>
+                        <td>Laptop</td>
+                        <td>899</td>
+                        <td>Mike</td>
+                        <td>East</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Headphones</td>
+                        <td>Audio</td>
+                        <td>299</td>
+                        <td>John</td>
+                        <td>North</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Surface Pro</td>
+                        <td>Tablet</td>
+                        <td>1299</td>
+                        <td>Sarah</td>
+                        <td>South</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- GROUP BY Section -->
+            <div class="section">
+                <h2>🔗 GROUP BY - Organizing Data</h2>
+                
+                <p><strong>GROUP BY</strong> groups rows that have the same values:</p>
+                
+                <div class="code-block">
+SELECT category, COUNT(*) 
+FROM sales 
+<span class="highlight">GROUP BY category;</span>
+<span class="highlight">-- Count products in each category</span>
+                </div>
+                
+                <div class="code-block">
+SELECT salesperson, SUM(amount) 
+FROM sales 
+<span class="highlight">GROUP BY salesperson;</span>
+<span class="highlight">-- Total sales per salesperson</span>
+                </div>
+
+                <h3>🧠 How GROUP BY Works</h3>
+                <table class="table">
+                    <tr>
+                        <th>Step</th>
+                        <th>What Happens</th>
+                        <th>Example</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>SQL finds unique values</td>
+                        <td>Categories: Phone, Laptop, Audio, Tablet</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Groups rows by those values</td>
+                        <td>All Phone rows together, all Laptop rows together</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Applies aggregate function</td>
+                        <td>COUNT(*) counts rows in each group</td>
+                    </tr>
+                </table>
+
+                <div class="demo-container">
+                    <h3>🎮 Interactive Demo: GROUP BY</h3>
+                    <p>See how GROUP BY organizes our data:</p>
+                    
+                    <div class="demo-buttons">
+                        <button class="demo-btn" onclick="showGroupBy('category')">GROUP BY category</button>
+                        <button class="demo-btn" onclick="showGroupBy('salesperson')">GROUP BY salesperson</button>
+                        <button class="demo-btn" onclick="showGroupBy('region')">GROUP BY region</button>
+                        <button class="demo-btn" onclick="showGroupBy('reset')">Show All</button>
+                    </div>
+                    
+                    <div class="query-display" id="groupQuery">
+                        SELECT * FROM sales;
+                    </div>
+                    
+                    <table class="table result-table show" id="groupTable">
+                        <thead id="groupTableHead">
+                            <tr>
+                                <th>product</th>
+                                <th>category</th>
+                                <th>amount</th>
+                                <th>salesperson</th>
+                                <th>region</th>
+                            </tr>
+                        </thead>
+                        <tbody id="groupTableBody">
+                            <tr>
+                                <td>iPhone 15</td>
+                                <td>Phone</td>
+                                <td>999</td>
+                                <td>John</td>
+                                <td>North</td>
+                            </tr>
+                            <tr>
+                                <td>MacBook Pro</td>
+                                <td>Laptop</td>
+                                <td>1999</td>
+                                <td>Sarah</td>
+                                <td>South</td>
+                            </tr>
+                            <tr>
+                                <td>AirPods</td>
+                                <td>Audio</td>
+                                <td>179</td>
+                                <td>John</td>
+                                <td>North</td>
+                            </tr>
+                            <tr>
+                                <td>iPad</td>
+                                <td>Tablet</td>
+                                <td>599</td>
+                                <td>Mike</td>
+                                <td>East</td>
+                            </tr>
+                            <tr>
+                                <td>Samsung Phone</td>
+                                <td>Phone</td>
+                                <td>799</td>
+                                <td>Sarah</td>
+                                <td>South</td>
+                            </tr>
+                            <tr>
+                                <td>Dell Laptop</td>
+                                <td>Laptop</td>
+                                <td>899</td>
+                                <td>Mike</td>
+                                <td>East</td>
+                            </tr>
+                            <tr>
+                                <td>Headphones</td>
+                                <td>Audio</td>
+                                <td>299</td>
+                                <td>John</td>
+                                <td>North</td>
+                            </tr>
+                            <tr>
+                                <td>Surface Pro</td>
+                                <td>Tablet</td>
+                                <td>1299</td>
+                                <td>Sarah</td>
+                                <td>South</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Aggregate Functions Section -->
+            <div class="section">
+                <h2>📈 Aggregate Functions - Calculating Insights</h2>
+                
+                <p>Aggregate functions perform calculations on groups of data:</p>
+                
+                <div class="code-block">
+SELECT <span class="highlight">COUNT(*)</span> FROM sales;
+<span class="highlight">-- Count total number of rows</span>
+                </div>
+                
+                <div class="code-block">
+SELECT <span class="highlight">SUM(amount)</span> FROM sales;
+<span class="highlight">-- Add up all amounts</span>
+                </div>
+
+                <h3>🔢 The Big 5 Aggregate Functions</h3>
+                <table class="table">
+                    <tr>
+                        <th>Function</th>
+                        <th>Purpose</th>
+                        <th>Example</th>
+                        <th>Business Use</th>
+                    </tr>
+                    <tr>
+                        <td><strong>COUNT()</strong></td>
+                        <td>Count rows</td>
+                        <td>COUNT(*) = 8</td>
+                        <td>Number of orders</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SUM()</strong></td>
+                        <td>Add numbers</td>
+                        <td>SUM(amount) = 7073</td>
+                        <td>Total revenue</td>
+                    </tr>
+                    <tr>
+                        <td><strong>AVG()</strong></td>
+                        <td>Calculate average</td>
+                        <td>AVG(amount) = 884.13</td>
+                        <td>Average order value</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MAX()</strong></td>
+                        <td>Find highest</td>
+                        <td>MAX(amount) = 1999</td>
+                        <td>Highest sale</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MIN()</strong></td>
+                        <td>Find lowest</td>
+                        <td>MIN(amount) = 179</td>
+                        <td>Lowest sale</td>
+                    </tr>
+                </table>
+
+                <div class="demo-container">
+                    <h3>🎮 Interactive Demo: Aggregate Functions</h3>
+                    <p>See what each function calculates:</p>
+                    
+                    <div class="demo-buttons">
+                        <button class="demo-btn" onclick="showAggregate('count')">COUNT(*)</button>
+                        <button class="demo-btn" onclick="showAggregate('sum')">SUM(amount)</button>
+                        <button class="demo-btn" onclick="showAggregate('avg')">AVG(amount)</button>
+                        <button class="demo-btn" onclick="showAggregate('max')">MAX(amount)</button>
+                        <button class="demo-btn" onclick="showAggregate('min')">MIN(amount)</button>
+                    </div>
+                    
+                    <div class="query-display" id="aggQuery">
+                        SELECT * FROM sales;
+                    </div>
+                    
+                    <table class="table result-table show" id="aggTable">
+                        <thead>
+                            <tr>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody id="aggTableBody">
+                            <tr>
+                                <td>Click a function to see the result!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- HAVING Section -->
+            <div class="section">
+                <h2>🎯 HAVING Clause - Filtering Groups</h2>
+                
+                <p><strong>HAVING</strong> filters groups (after GROUP BY), while WHERE filters individual rows:</p>
+                
+                <div class="code-block">
+SELECT category, SUM(amount)
+FROM sales 
+GROUP BY category
+<span class="highlight">HAVING SUM(amount) > 1500;</span>
+<span class="highlight">-- Only categories with total sales > 1500</span>
+                </div>
+
+                <h3>🤔 WHERE vs HAVING</h3>
+                <table class="table">
+                    <tr>
+                        <th>Clause</th>
+                        <th>When Used</th>
+                        <th>Filters</th>
+                        <th>Example</th>
+                    </tr>
+                    <tr>
+                        <td><strong>WHERE</strong></td>
+                        <td>Before grouping</td>
+                        <td>Individual rows</td>
+                        <td>WHERE amount > 500</td>
+                    </tr>
+                    <tr>
+                        <td><strong>HAVING</strong></td>
+                        <td>After grouping</td>
+                        <td>Groups/aggregates</td>
+                        <td>HAVING SUM(amount) > 1000</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Finish Section -->
+            <div class="finish-section">
+                <h2 style="font-size: 2em; margin-bottom: 15px;">🎯 Ready to Complete?</h2>
+                <p style="font-size: 1.1em; margin-bottom: 20px;">
+                    You've mastered GROUP BY, aggregate functions, and HAVING! 
+                </p>
+                <button class="finish-btn" onclick="celebrateCompletion()">
+                    🎉 Complete Week 4 & Celebrate! 🎉
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let studentName = '';
+        
+        // Sample data
+        const salesData = [
+            ['iPhone 15', 'Phone', 999, 'John', 'North'],
+            ['MacBook Pro', 'Laptop', 1999, 'Sarah', 'South'],
+            ['AirPods', 'Audio', 179, 'John', 'North'],
+            ['iPad', 'Tablet', 599, 'Mike', 'East'],
+            ['Samsung Phone', 'Phone', 799, 'Sarah', 'South'],
+            ['Dell Laptop', 'Laptop', 899, 'Mike', 'East'],
+            ['Headphones', 'Audio', 299, 'John', 'North'],
+            ['Surface Pro', 'Tablet', 1299, 'Sarah', 'South']
+        ];
+        
+        // Welcome Screen Functions
+        function startLearning() {
+            const nameInput = document.getElementById('userName');
+            studentName = nameInput.value.trim();
+            
+            if (!studentName) {
+                alert('Please enter your name to continue! 😊');
+                return;
+            }
+            
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            welcomeScreen.style.animation = 'fadeOut 0.5s ease-out forwards';
+            
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+            }, 500);
+        }
+        
+        // GROUP BY Demo Functions
+        function showGroupBy(type) {
+            const query = document.getElementById('groupQuery');
+            const thead = document.getElementById('groupTableHead');
+            const tbody = document.getElementById('groupTableBody');
+            
+            // Clear active buttons
+            document.querySelectorAll('.demo-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            switch(type) {
+                case 'category':
+                    query.textContent = 'SELECT category, COUNT(*), SUM(amount) FROM sales GROUP BY category;';
+                    thead.innerHTML = '<tr><th>Category</th><th>Count</th><th>Total</th></tr>';
+                    tbody.innerHTML = `
+                        <tr><td>Audio</td><td>2</td><td>478</td></tr>
+                        <tr><td>Laptop</td><td>2</td><td>2898</td></tr>
+                        <tr><td>Phone</td><td>2</td><td>1798</td></tr>
+                        <tr><td>Tablet</td><td>2</td><td>1898</td></tr>
+                    `;
+                    break;
+                case 'salesperson':
+                    query.textContent = 'SELECT salesperson, COUNT(*), SUM(amount) FROM sales GROUP BY salesperson;';
+                    thead.innerHTML = '<tr><th>Salesperson</th><th>Sales Count</th><th>Total Revenue</th></tr>';
+                    tbody.innerHTML = `
+                        <tr><td>John</td><td>3</td><td>1477</td></tr>
+                        <tr><td>Mike</td><td>2</td><td>1498</td></tr>
+                        <tr><td>Sarah</td><td>3</td><td>4097</td></tr>
+                    `;
+                    break;
+                case 'region':
+                    query.textContent = 'SELECT region, COUNT(*), AVG(amount) FROM sales GROUP BY region;';
+                    thead.innerHTML = '<tr><th>Region</th><th>Sales Count</th><th>Avg Amount</th></tr>';
+                    tbody.innerHTML = `
+                        <tr><td>East</td><td>2</td><td>749</td></tr>
+                        <tr><td>North</td><td>3</td><td>492</td></tr>
+                        <tr><td>South</td><td>3</td><td>1366</td></tr>
+                    `;
+                    break;
+                case 'reset':
+                    query.textContent = 'SELECT * FROM sales;';
+                    thead.innerHTML = '<tr><th>product</th><th>category</th><th>amount</th><th>salesperson</th><th>region</th></tr>';
+                    tbody.innerHTML = salesData.map(row => 
+                        `<tr><td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td><td>${row[3]}</td><td>${row[4]}</td></tr>`
+                    ).join('');
+                    break;
+            }
+        }
+        
+        // Aggregate Functions Demo
+        function showAggregate(type) {
+            const query = document.getElementById('aggQuery');
+            const tbody = document.getElementById('aggTableBody');
+            
+            // Clear active buttons
+            document.querySelectorAll('.demo-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            switch(type) {
+                case 'count':
+                    query.textContent = 'SELECT COUNT(*) FROM sales;';
+                    tbody.innerHTML = '<tr><td>8</td></tr>';
+                    break;
+                case 'sum':
+                    query.textContent = 'SELECT SUM(amount) FROM sales;';
+                    tbody.innerHTML = '<tr><td>7073</td></tr>';
+                    break;
+                case 'avg':
+                    query.textContent = 'SELECT AVG(amount) FROM sales;';
+                    tbody.innerHTML = '<tr><td>884.13</td></tr>';
+                    break;
+                case 'max':
+                    query.textContent = 'SELECT MAX(amount) FROM sales;';
+                    tbody.innerHTML = '<tr><td>1999</td></tr>';
+                    break;
+                case 'min':
+                    query.textContent = 'SELECT MIN(amount) FROM sales;';
+                    tbody.innerHTML = '<tr><td>179</td></tr>';
+                    break;
+            }
+        }
+        
+        // Celebration Function
+        function celebrateCompletion() {
+            const celebrationDiv = document.createElement('div');
+            celebrationDiv.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg, rgba(255, 153, 0, 0.9), rgba(0, 184, 148, 0.9));
+                z-index: 10001;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: fadeIn 0.5s ease-out;
+            `;
+            
+            celebrationDiv.innerHTML = `
+                <div style="
+                    background: white;
+                    color: #131a22;
+                    padding: 60px;
+                    border-radius: 25px;
+                    text-align: center;
+                    max-width: 700px;
+                    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+                    animation: celebration 2s ease-in-out infinite;
+                ">
+                    <div style="font-size: 4em; margin-bottom: 20px;">🎊📊🎊</div>
+                    <h1 style="font-size: 2.5em; color: #ff9900; margin-bottom: 20px;">
+                        Outstanding Work, ${studentName}! 
+                    </h1>
+                    <div style="font-size: 1.4em; margin: 30px 0; line-height: 1.6;">
+                        🌟 You've mastered SQL Week 4! 🌟<br>
+                        <strong>You can now:</strong><br>
+                        ✅ Group data with GROUP BY<br>
+                        ✅ Calculate totals, averages, and counts<br>
+                        ✅ Filter groups with HAVING<br>
+                        ✅ Generate powerful business reports!
+                    </div>
+                    <div style="
+                        background: linear-gradient(135deg, #ff9900, #ffad33);
+                        color: white;
+                        padding: 20px;
+                        border-radius: 15px;
+                        margin: 30px 0;
+                        font-size: 1.2em;
+                        font-weight: 600;
+                    ">
+                        🚀 Ready for Week 5? JOINs and relationships await! 🚀
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" style="
+                        background: #00b894;
+                        color: white;
+                        padding: 15px 40px;
+                        border: none;
+                        border-radius: 25px;
+                        font-size: 1.2em;
+                        font-weight: 600;
+                        cursor: pointer;
+                        margin-top: 20px;
+                    ">Keep Learning! 📅</button>
+                </div>
+            `;
+            
+            document.body.appendChild(celebrationDiv);
+            createMegaConfetti();
+        }
+        
+        function createMegaConfetti() {
+            const colors = ['#ff9900', '#00b894', '#ffffff', '#ffad33', '#00a085'];
+            const symbols = ['🎉', '🎊', '✨', '📊', '🌟', '⭐', '🎯', '🚀'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    confetti.style.cssText = `
+                        position: fixed;
+                        top: -20px;
+                        left: ${Math.random() * 100}%;
+                        font-size: ${Math.random() * 30 + 20}px;
+                        color: ${colors[Math.floor(Math.random() * colors.length)]};
+                        pointer-events: none;
+                        z-index: 10002;
+                        animation: confettiFall ${Math.random() * 4 + 3}s linear forwards;
+                    `;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        if (document.body.contains(confetti)) {
+                            document.body.removeChild(confetti);
+                        }
+                    }, 7000);
+                }, i * 50);
+            }
+        }
+        
+        // Add fadeOut animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
